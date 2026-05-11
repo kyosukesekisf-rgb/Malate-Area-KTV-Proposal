@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Garden — Manila KTV Lounge Investment</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;700;900&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+  --gold: #c9a84c;
+  --gold2: #e8c96a;
+  --dark: #0a0805;
+  --dark2: #111009;
+  --dark3: #1a1710;
+  --text: #e8e0d0;
+  --muted: #888070;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  max-height: 900px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* 背景：マニラのナイトライフ風グラデーション */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(180,120,20,0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(120,60,10,0.3) 0%, transparent 50%),
+    linear-gradient(160deg, #0d0a05 0%, #1a1205 30%, #0a0803 60%, #05030a 100%);
+  z-index: 0;
+}
+
+/* 光の粒子エフェクト */
+.hero-lights {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.light-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: floatOrb 8s ease-in-out infinite alternate;
+}
+.orb1 { width:400px; height:400px; background:rgba(201,168,76,0.12); top:-100px; left:-100px; animation-delay:0s; }
+.orb2 { width:300px; height:300px; background:rgba(180,60,20,0.1); top:30%; right:-50px; animation-delay:2s; }
+.orb3 { width:250px; height:250px; background:rgba(201,168,76,0.08); bottom:10%; left:20%; animation-delay:4s; }
+@keyframes floatOrb {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px,20px) scale(1.1); }
+}
+
+/* 斜めストライプ（高級感） */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 60px,
+    rgba(201,168,76,0.015) 60px,
+    rgba(201,168,76,0.015) 61px
+  );
+}
+
+/* ボーダー */
+.hero-frame {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+.hero-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(201,168,76,0.08);
+  border-radius: 2px;
+}
+
+/* ロゴ・タイトル */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px;
+}
+.hero-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75em;
+  letter-spacing: 8px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+.hero-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5em, 8vw, 5em);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 8px;
+  text-shadow: 0 0 60px rgba(201,168,76,0.3);
+}
+.hero-logo span {
+  display: block;
+  background: linear-gradient(135deg, #c9a84c, #f0dc90, #c9a84c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1em;
+  color: rgba(232,224,208,0.6);
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 40px;
+}
+
+/* ヒーローKPI */
+.hero-stats {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.h-stat {
+  padding: 16px 28px;
+  border-left: 1px solid rgba(201,168,76,0.2);
+  text-align: center;
+}
+.h-stat:first-child { border-left: none; }
+.h-stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.h-stat-label {
+  font-size: 0.58em;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* スクロール矢印 */
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: bounce 2s infinite;
+}
+.scroll-hint span { font-size: 0.55em; color: var(--gold); letter-spacing: 2px; }
+.scroll-hint .arrow { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===================== SECTIONS ===================== */
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+/* ビジュアルバナー（写真風） */
+.visual-banner {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vb-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a0d00 0%, #2a1800 30%, #100a00 70%, #0a0505 100%);
+}
+.vb-accent {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.2) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 50%, rgba(180,60,20,0.15) 0%, transparent 40%);
+}
+.vb-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.vb-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+}
+.vb-icon { font-size: 3em; margin-bottom: 10px; display: block; }
+.vb-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.vb-sub { font-size: 0.75em; color: var(--muted); letter-spacing: 2px; }
+
+/* セクション共通 */
+.section {
+  padding: 60px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.section:last-child { border-bottom: none; }
+
+.sec-eyebrow {
+  font-size: 0.6em;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+.sec-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8em;
+  color: #fff;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.sec-heading span { color: var(--gold); }
+.sec-lead {
+  font-size: 0.8em;
+  color: var(--muted);
+  max-width: 500px;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+/* ゴールドライン */
+.gold-line {
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+
+/* ===================== OVERVIEW CARDS ===================== */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ov-card {
+  background: var(--dark2);
+  padding: 24px 16px;
+  text-align: center;
+  transition: background 0.3s;
+}
+.ov-card:hover { background: var(--dark3); }
+.ov-emoji { font-size: 1.8em; margin-bottom: 10px; display: block; }
+.ov-label { font-size: 0.58em; color: var(--muted); letter-spacing: 2px; margin-bottom: 6px; display: block; }
+.ov-val { font-size: 0.9em; font-weight: 700; color: #fff; line-height: 1.4; }
+
+/* ===================== PRICE CARD ===================== */
+.price-section {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+
+.price-main {
+  background: linear-gradient(135deg, #1a1408, #120f05);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 12px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.price-main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.price-badge {
+  display: inline-block;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.6em;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.price-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 3em;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.price-big small { font-size: 0.4em; color: var(--muted); }
+.price-jpy {
+  font-size: 0.75em;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.price-jpy strong { color: rgba(201,168,76,0.7); }
+
+.include-list { list-style: none; }
+.include-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.75em;
+}
+.include-list li:last-child { border-bottom: none; }
+.inc-icon { flex-shrink: 0; margin-top: 1px; }
+.inc-text { color: #ccc; line-height: 1.4; }
+.inc-text strong { color: #fff; display: block; }
+
+.price-note {
+  background: rgba(220,80,60,0.08);
+  border: 1px solid rgba(220,80,60,0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.68em;
+  color: #e08080;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.monthly-card {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 24px;
+}
+.monthly-title {
+  font-size: 0.65em;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.m-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.m-row:last-child { border-bottom: none; }
+.m-label { font-size: 0.72em; color: #aaa; }
+.m-val { font-size: 0.75em; font-weight: 700; color: #fff; text-align: right; }
+.m-val small { display: block; font-size: 0.75em; color: var(--muted); font-weight: 400; }
+.m-row.total { margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(201,168,76,0.2); }
+.m-row.total .m-label { color: #fff; font-weight: 700; font-size: 0.75em; }
+.m-row.total .m-val { color: var(--gold); font-size: 0.85em; }
+
+/* ===================== FLOORPLAN VISUAL ===================== */
+.floor-visual {
+  background: #f8f4ee;
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+}
+.floor-visual svg { width: 100%; height: auto; display: block; }
+
+/* ===================== FINANCIALS ===================== */
+.fin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.fin-card {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.fin-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 20%; right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.fin-card.highlight {
+  border-color: rgba(201,168,76,0.3);
+  background: linear-gradient(135deg, #15110a, #0d0b05);
+}
+.fin-card-label { font-size: 0.58em; color: var(--muted); letter-spacing: 2px; margin-bottom: 8px; display: block; }
+.fin-card-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+.fin-card-sub { font-size: 0.6em; color: var(--muted); margin-top: 4px; }
+
+/* 月次チャート */
+.monthly-chart {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 24px;
+}
+.chart-title { font-size: 0.65em; color: var(--muted); letter-spacing: 2px; margin-bottom: 16px; }
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 100px;
+  margin-bottom: 8px;
+}
+.bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+  transition: opacity 0.3s;
+}
+.bar.good { background: linear-gradient(to top, #c9a84c, #f0dc90); }
+.bar.mid  { background: linear-gradient(to top, #666050, #888060); }
+.bar.low  { background: linear-gradient(to top, #553320, #774430); }
+.bar-month { font-size: 0.58em; color: var(--muted); }
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.cl-item { display: flex; align-items: center; gap: 5px; font-size: 0.62em; color: var(--muted); }
+.cl-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+/* ===================== RISKS ===================== */
+.risk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.risk-card {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: border-color 0.3s;
+}
+.risk-card:hover { border-color: rgba(201,168,76,0.2); }
+.risk-num-badge {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(220,80,60,0.4);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #e07070;
+  flex-shrink: 0;
+  background: rgba(220,80,60,0.08);
+}
+.risk-body-title { font-size: 0.82em; font-weight: 700; color: #fff; margin-bottom: 5px; }
+.risk-body-desc { font-size: 0.68em; color: var(--muted); line-height: 1.7; }
+
+/* ===================== STRATEGY ===================== */
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.strategy-card {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.strategy-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-2px);
+}
+.strategy-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.strategy-card:hover::before { opacity: 1; }
+.st-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3em;
+  color: rgba(201,168,76,0.1);
+  position: absolute;
+  top: 10px; right: 16px;
+  line-height: 1;
+}
+.st-icon { font-size: 1.8em; margin-bottom: 10px; display: block; }
+.st-title { font-size: 0.85em; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+.st-desc { font-size: 0.7em; color: var(--muted); line-height: 1.7; }
+
+/* ===================== FIT ===================== */
+.fit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.fit-card {
+  border-radius: 12px;
+  padding: 24px;
+}
+.fit-card.yes {
+  background: rgba(50,180,80,0.05);
+  border: 1px solid rgba(50,180,80,0.2);
+}
+.fit-card.no {
+  background: rgba(220,60,60,0.05);
+  border: 1px solid rgba(220,60,60,0.2);
+}
+.fit-title {
+  font-size: 0.75em;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.fit-card.yes .fit-title { color: #60d080; }
+.fit-card.no .fit-title { color: #e07070; }
+.fit-list { list-style: none; }
+.fit-list li {
+  font-size: 0.72em;
+  color: #bbb;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.fit-list li:last-child { border-bottom: none; }
+
+/* ===================== FINAL CTA ===================== */
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 40px;
+  text-align: center;
+}
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #12100a 0%, #1e1a0e 50%, #12100a 100%);
+}
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.12) 0%, transparent 60%);
+}
+.cta-border {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.cta-content { position: relative; z-index: 2; }
+.cta-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4em;
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+.cta-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 2em;
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.cta-text {
+  font-size: 0.78em;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 30px;
+  line-height: 1.9;
+}
+.cta-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.cta-tag {
+  padding: 7px 18px;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 30px;
+  font-size: 0.68em;
+  color: var(--gold);
+  background: rgba(201,168,76,0.06);
+  letter-spacing: 1px;
+}
+.cta-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 20px;
+  opacity: 0.4;
+}
+.footer-note {
+  font-size: 0.58em;
+  color: rgba(136,128,112,0.5);
+  letter-spacing: 2px;
+}
+
+/* ===================== FLOORPLAN DETAIL ===================== */
+.floor-container {
+  background: #f2ede5;
+  border-radius: 12px;
+  padding: 20px;
+  overflow: hidden;
+}
+.floor-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+.floor-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1em;
+  color: #333;
+}
+.floor-header p { font-size: 0.65em; color: #888; letter-spacing: 2px; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 640px) {
+  .overview-grid { grid-template-columns: repeat(2, 1fr); }
+  .price-section { grid-template-columns: 1fr; }
+  .risk-grid { grid-template-columns: 1fr; }
+  .strategy-grid { grid-template-columns: 1fr; }
+  .fit-grid { grid-template-columns: 1fr; }
+  .fin-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { flex-direction: column; gap: 10px; }
+  .h-stat { border-left: none; border-top: 1px solid rgba(201,168,76,0.2); padding: 12px 20px; }
+  .h-stat:first-child { border-top: none; }
+}
+@media (max-width: 400px) {
+  .fin-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lights">
+    <div class="light-orb orb1"></div>
+    <div class="light-orb orb2"></div>
+    <div class="light-orb orb3"></div>
+  </div>
+  <div class="hero-pattern"></div>
+  <div class="hero-frame"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">INVESTMENT PROPOSAL · MANILA 2025</div>
+    <div class="hero-logo">
+      Secret<span>Garden</span>
+    </div>
+    <div class="hero-tagline">MALATE, MANILA · PREMIUM KTV LOUNGE</div>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <span class="h-stat-val">5M</span>
+        <span class="h-stat-label">PHP 総投資額</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-val">330</span>
+        <span class="h-stat-label">㎡ 大型物件</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-val">20%</span>
+        <span class="h-stat-label">利益率 2024実績</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-val">即</span>
+        <span class="h-stat-label">営業開始可能</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="arrow"></div>
+  </div>
+</div>
+
+<!-- ===================== OVERVIEW ===================== -->
+<div class="section">
+  <div class="container">
+    <span class="sec-eyebrow">Overview</span>
+    <h2 class="sec-heading">マニラ最大のナイトエリアに位置する<br><span>330㎡ プレミアムKTVラウンジ</span></h2>
+    <div class="gold-line"></div>
+    <p class="sec-lead">マニラ・マラテエリア中心部。日本式KTVビジネスのフルパッケージ。即営業可能な状態で引き渡される、稀少な大型物件投資案件。</p>
+
+    <div class="overview-grid">
+      <div class="ov-card">
+        <span class="ov-emoji">📍</span>
+        <span class="ov-label">所在地</span>
+        <div class="ov-val">マニラ・マラテ<br><small style="font-size:0.85em; color:#666">1718 J Bocobo Rd</small></div>
+      </div>
+      <div class="ov-card">
+        <span class="ov-emoji">🏢</span>
+        <span class="ov-label">業態</span>
+        <div class="ov-val">日本式<br>KTVラウンジ</div>
+      </div>
+      <div class="ov-card">
+        <span class="ov-emoji">📐</span>
+        <span class="ov-label">店舗構成</span>
+        <div class="ov-val">VIP 4室<br>ダイニング・バー・ステージ</div>
+      </div>
+      <div class="ov-card">
+        <span class="ov-emoji">⚡</span>
+        <span class="ov-label">開業</span>
+        <div class="ov-val">即営業可能<br>フルパッケージ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FLOORPLAN ===================== -->
+<div class="visual-banner">
+  <div class="vb-bg"></div>
+  <div class="vb-accent"></div>
+  <div class="vb-grid"></div>
+  <div class="vb-content">
+    <span class="vb-icon">🏗️</span>
+    <div class="vb-title">Floor Plan</div>
+    <div class="vb-sub">GROUND FLOOR · 330㎡ · SCALE 1:100</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="floor-container">
+      <div class="floor-header">
+        <h3>Secret Garden — グランドフロアプラン</h3>
+        <p>VIP 4室 / ステージ / DJブース / カウンターバー / ダイニング</p>
+      </div>
+      <svg viewBox="0 0 700 430" xmlns="http://www.w3.org/2000/svg" style="max-height:400px;">
+        <defs>
+          <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#ccc" stroke-width="0.5"/>
+          </pattern>
+          <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="1" dy="1" stdDeviation="1" flood-opacity="0.2"/>
+          </filter>
+        </defs>
+
+        <!-- 外壁 -->
+        <rect x="15" y="15" width="670" height="400" fill="#ede8df" stroke="#666" stroke-width="3" rx="3" filter="url(#shadow)"/>
+
+        <!-- 壁テクスチャ -->
+        <rect x="15" y="15" width="670" height="400" fill="url(#hatch)" opacity="0.15" rx="3"/>
+
+        <!-- ===== 上段エリア ===== -->
+        <!-- DJ BOOTH -->
+        <rect x="15" y="15" width="100" height="95" fill="#e8d5f5" stroke="#9a6abf" stroke-width="1.5"/>
+        <text x="65" y="58" text-anchor="middle" fill="#7a4a9f" font-size="10" font-weight="bold" font-family="Arial">DJ</text>
+        <text x="65" y="72" text-anchor="middle" fill="#7a4a9f" font-size="10" font-weight="bold" font-family="Arial">BOOTH</text>
+
+        <!-- STAGE -->
+        <rect x="115" y="15" width="200" height="95" fill="#f5e8d0" stroke="#c8860a" stroke-width="1.5"/>
+        <text x="215" y="62" text-anchor="middle" fill="#8a5a00" font-size="13" font-weight="bold" font-family="Arial">STAGE</text>
+        <text x="215" y="80" text-anchor="middle" fill="#c8860a" font-size="9" font-family="Arial">▲ ELEV. +170mm</text>
+
+        <!-- COUNTER BAR -->
+        <rect x="315" y="15" width="160" height="95" fill="#fdf0d0" stroke="#c8860a" stroke-width="1.5"/>
+        <text x="395" y="58" text-anchor="middle" fill="#8a5a00" font-size="11" font-weight="bold" font-family="Arial">COUNTER</text>
+        <text x="395" y="73" text-anchor="middle" fill="#8a5a00" font-size="11" font-weight="bold" font-family="Arial">BAR</text>
+
+        <!-- KITCHEN -->
+        <rect x="475" y="15" width="110" height="95" fill="#d0e8f5" stroke="#4a80b0" stroke-width="1.5"/>
+        <text x="530" y="65" text-anchor="middle" fill="#2a5a80" font-size="11" font-weight="bold" font-family="Arial">KITCHEN</text>
+        <text x="530" y="78" text-anchor="middle" fill="#4a80b0" font-size="8" font-family="Arial">→ PASS-THRU</text>
+
+        <!-- DRESSING RM -->
+        <rect x="585" y="15" width="100" height="95" fill="#f5d0e0" stroke="#b04070" stroke-width="1.5"/>
+        <text x="635" y="55" text-anchor="middle" fill="#802040" font-size="10" font-weight="bold" font-family="Arial">DRESSING</text>
+        <text x="635" y="70" text-anchor="middle" fill="#802040" font-size="10" font-weight="bold" font-family="Arial">RM.</text>
+
+        <!-- ===== VIPルーム ===== -->
+        <!-- VIP 1 -->
+        <rect x="15" y="110" width="160" height="120" fill="#fff8ee" stroke="#c8860a" stroke-width="2.5"/>
+        <text x="95" y="158" text-anchor="middle" fill="#8a5a00" font-size="16" font-weight="bold" font-family="Arial">VIP 1</text>
+        <text x="95" y="178" text-anchor="middle" fill="#c8860a" font-size="9" font-family="Arial">🎤 KARAOKE SET</text>
+        <text x="95" y="192" text-anchor="middle" fill="#aaa" font-size="8" font-family="Arial">▲ ELEV. +170mm</text>
+
+        <!-- VIP 2 -->
+        <rect x="175" y="110" width="175" height="120" fill="#fff8ee" stroke="#c8860a" stroke-width="2.5"/>
+        <text x="262" y="158" text-anchor="middle" fill="#8a5a00" font-size="16" font-weight="bold" font-family="Arial">VIP 2</text>
+        <text x="262" y="178" text-anchor="middle" fill="#c8860a" font-size="9" font-family="Arial">🛋️ LONG SOFA SET</text>
+
+        <!-- VIP 3 -->
+        <rect x="350" y="110" width="160" height="120" fill="#fff8ee" stroke="#c8860a" stroke-width="2.5"/>
+        <text x="430" y="158" text-anchor="middle" fill="#8a5a00" font-size="16" font-weight="bold" font-family="Arial">VIP 3</text>
+        <text x="430" y="178" text-anchor="middle" fill="#c8860a" font-size="9" font-family="Arial">🎤 KARAOKE SET</text>
+        <text x="430" y="192" text-anchor="middle" fill="#aaa" font-size="8" font-family="Arial">▲ ELEV. +170mm</text>
+
+        <!-- VIP 4 -->
+        <rect x="510" y="110" width="175" height="120" fill="#fff8ee" stroke="#c8860a" stroke-width="2.5"/>
+        <text x="597" y="158" text-anchor="middle" fill="#8a5a00" font-size="16" font-weight="bold" font-family="Arial">VIP 4</text>
+        <text x="597" y="178" text-anchor="middle" fill="#c8860a" font-size="9" font-family="Arial">🎤 KARAOKE SET</text>
+
+        <!-- VIPラベル囲み -->
+        <text x="362" y="107" text-anchor="middle" fill="#c8860a" font-size="8" font-weight="bold" font-family="Arial" letter-spacing="3">── VIP ROOMS ──</text>
+
+        <!-- ===== 中段 ===== -->
+        <!-- DINING LEFT -->
+        <rect x="15" y="230" width="320" height="90" fill="#d8f0d8" stroke="#4a8a4a" stroke-width="1.5"/>
+        <text x="175" y="278" text-anchor="middle" fill="#2a6a2a" font-size="13" font-weight="bold" font-family="Arial">DINING AREA</text>
+
+        <!-- DINING RIGHT -->
+        <rect x="335" y="230" width="220" height="90" fill="#d8f0d8" stroke="#4a8a4a" stroke-width="1.5"/>
+        <text x="445" y="278" text-anchor="middle" fill="#2a6a2a" font-size="13" font-weight="bold" font-family="Arial">DINING AREA</text>
+
+        <!-- BALCONY -->
+        <rect x="555" y="230" width="130" height="90" fill="#e0f0e0" stroke="#4a8a4a" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <text x="620" y="270" text-anchor="middle" fill="#4a8a4a" font-size="11" font-weight="bold" font-family="Arial">BALCONY</text>
+        <text x="620" y="285" text-anchor="middle" fill="#6aaa6a" font-size="8" font-family="Arial">( OUTDOOR )</text>
+
+        <!-- ===== 下段 ===== -->
+        <!-- ENTRANCE (LEFT) -->
+        <rect x="15" y="320" width="100" height="95" fill="#c8e8c8" stroke="#4a8a4a" stroke-width="1.5"/>
+        <text x="65" y="365" text-anchor="middle" fill="#2a6a2a" font-size="11" font-weight="bold" font-family="Arial">ENTRANCE</text>
+
+        <!-- HALLWAY -->
+        <rect x="115" y="320" width="80" height="95" fill="#e0d8c8" stroke="#888" stroke-width="1.5"/>
+        <text x="155" y="368" text-anchor="middle" fill="#666" font-size="10" font-weight="bold" font-family="Arial">HALL</text>
+        <text x="155" y="382" text-anchor="middle" fill="#666" font-size="10" font-family="Arial">WAY</text>
+
+        <!-- WAITING LOUNGE -->
+        <rect x="195" y="320" width="200" height="95" fill="#f8ecd0" stroke="#c8860a" stroke-width="1.5"/>
+        <text x="295" y="358" text-anchor="middle" fill="#8a5a00" font-size="11" font-weight="bold" font-family="Arial">WAITING</text>
+        <text x="295" y="375" text-anchor="middle" fill="#8a5a00" font-size="11" font-weight="bold" font-family="Arial">LOUNGE</text>
+
+        <!-- OFFICE -->
+        <rect x="395" y="320" width="100" height="95" fill="#e0e0f5" stroke="#6060b0" stroke-width="1.5"/>
+        <text x="445" y="368" text-anchor="middle" fill="#4040a0" font-size="11" font-weight="bold" font-family="Arial">OFFICE</text>
+
+        <!-- MALE CR -->
+        <rect x="495" y="320" width="100" height="47" fill="#d0eef8" stroke="#4a80b0" stroke-width="1.5"/>
+        <text x="545" y="347" text-anchor="middle" fill="#2a5a80" font-size="9" font-weight="bold" font-family="Arial">MALE C.R.</text>
+
+        <!-- FEMALE CR -->
+        <rect x="495" y="367" width="100" height="48" fill="#f8d0e8" stroke="#b04070" stroke-width="1.5"/>
+        <text x="545" y="394" text-anchor="middle" fill="#802040" font-size="9" font-weight="bold" font-family="Arial">FEMALE C.R.</text>
+
+        <!-- CABINET -->
+        <rect x="595" y="320" width="90" height="95" fill="#e8e8e8" stroke="#888" stroke-width="1.5"/>
+        <text x="640" y="362" text-anchor="middle" fill="#666" font-size="9" font-weight="bold" font-family="Arial">CABINET</text>
+        <text x="640" y="376" text-anchor="middle" fill="#888" font-size="8" font-family="Arial">ON TOP</text>
+
+        <!-- FIRE EXIT -->
+        <rect x="595" y="230" width="0" height="0"/>
+        <text x="483" y="424" text-anchor="middle" fill="#cc4444" font-size="8" font-family="Arial">🚪 FIRE EXIT</text>
+
+        <!-- 寸法線 -->
+        <line x1="15" y1="413" x2="685" y2="413" stroke="#c8860a" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="15" y1="408" x2="15" y2="418" stroke="#c8860a" stroke-width="1"/>
+        <line x1="685" y1="408" x2="685" y2="418" stroke="#c8860a" stroke-width="1"/>
+        <text x="350" y="426" text-anchor="middle" fill="#c8860a" font-size="9" font-family="Arial" font-weight="bold">約 22.8m（全幅）</text>
+
+        <!-- 面積バッジ -->
+        <rect x="295" y="245" width="75" height="24" fill="rgba(201,134,10,0.85)" rx="4"/>
+        <text x="332" y="261" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Arial">330 ㎡</text>
+      </svg>
+
+      <!-- 凡例 -->
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; justify-content:center;">
+        <div style="display:flex; align-items:center; gap:5px; font-size:0.65em; color:#666;">
+          <div style="width:12px;height:12px;background:#fff8ee;border:1.5px solid #c8860a;border-radius:2px;"></div>VIPルーム（×4）
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; font-size:0.65em; color:#666;">
+          <div style="width:12px;height:12px;background:#d8f0d8;border:1px solid #4a8a4a;border-radius:2px;"></div>ダイニング
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; font-size:0.65em; color:#666;">
+          <div style="width:12px;height:12px;background:#fdf0d0;border:1px solid #c8860a;border-radius:2px;"></div>バー・ステージ
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; font-size:0.65em; color:#666;">
+          <div style="width:12px;height:12px;background:#e8d5f5;border:1px solid #9a6abf;border-radius:2px;"></div>DJブース
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; font-size:0.65em; color:#666;">
+          <div style="width:12px;height:12px;background:#d0e8f5;border:1px solid #4a80b0;border-radius:2px;"></div>バックヤード
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== INVESTMENT ===================== -->
+<div class="visual-banner" style="height:200px;">
+  <div class="vb-bg"></div>
+  <div class="vb-accent"></div>
+  <div class="vb-grid"></div>
+  <div class="vb-content">
+    <span class="vb-icon">💰</span>
+    <div class="vb-title">Investment & Cost</div>
+    <div class="vb-sub">投資内容・コスト構造</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <span class="sec-eyebrow">Investment</span>
+    <h2 class="sec-heading">最終価格 <span>5,000,000 PHP</span></h2>
+    <div class="gold-line"></div>
+
+    <div class="price-section">
+      <!-- メイン価格カード -->
+      <div class="price-main">
+        <div class="price-badge">FINAL PRICE · FULL PACKAGE</div>
+        <div class="price-big">5,000,000 <small>PHP</small></div>
+        <div class="price-jpy">≈ <strong>約1,300万円</strong>（1PHP≒2.6円換算）</div>
+
+        <ul class="include-list">
+          <li>
+            <span class="inc-icon">✅</span>
+            <div class="inc-text">
+              <strong>運営権利・許認可</strong>
+              フィリピン政府許認可取得済み。ナイトビジネスの許認可は個人取得が難しく、既取得済みの権利は高い価値を持つ
+            </div>
+          </li>
+          <li>
+            <span class="inc-icon">✅</span>
+            <div class="inc-text">
+              <strong>内装工事（上限1,000,000 PHP / 約260万円込み）</strong>
+              コンセプトに合わせた内装設計。330㎡の広さを活かした高級感ある空間構築
+            </div>
+          </li>
+          <li>
+            <span class="inc-icon">✅</span>
+            <div class="inc-text">
+              <strong>開業サポート一式</strong>
+              オペレーション設計・スタッフ採用・マーケティング初期支援まで経験豊富なチームが伴走
+            </div>
+          </li>
+          <li>
+            <span class="inc-icon">⚠️</span>
+            <div class="inc-text">
+              <strong style="color:#e08080;">女性キャスト手配は含まれない</strong>
+              キャスト採用・管理は買主が自力で行う必要あり。現地ネットワークの有無が成否を分ける重要ポイント
+            </div>
+          </li>
+        </ul>
+
+        <div class="price-note">
+          ⚠️ 内装工事は1,000,000 PHP（約260万円）が上限として込み。超過分は買主負担。希望のデザインによって追加コストが発生する可能性あり。
+        </div>
+      </div>
+
+      <!-- 月次固定費 -->
+      <div class="monthly-card">
+        <div class="monthly-title">MONTHLY FIXED COSTS · 毎月の固定費</div>
+
+        <div class="m-row">
+          <span class="m-label">🏠 家賃</span>
+          <span class="m-val">165,000 PHP<small>≈ 約43万円/月</small></span>
+        </div>
+        <div class="m-row">
+          <span class="m-label">👥 人件費</span>
+          <span class="m-val" style="color:#e07070;">変動大<small>KTV特有の高コスト</small></span>
+        </div>
+        <div class="m-row">
+          <span class="m-label">💡 光熱費</span>
+          <span class="m-val">高め<small>夜間営業のため</small></span>
+        </div>
+        <div class="m-row">
+          <span class="m-label">🍾 酒仕入れ</span>
+          <span class="m-val">主収益源<small>ボトル販売</small></span>
+        </div>
+        <div class="m-row">
+          <span class="m-label">📱 SNS・広告</span>
+          <span class="m-val">必須<small>集客コスト</small></span>
+        </div>
+        <div class="m-row total">
+          <span class="m-label">最低限必要な月次資本</span>
+          <span class="m-val">400,000+PHP<small>≈ 約104万円〜</small></span>
+        </div>
+
+        <div style="margin-top:16px; padding:12px; background:rgba(220,80,60,0.07); border-radius:8px; border:1px solid rgba(220,80,60,0.15);">
+          <div style="font-size:0.65em; color:#e07070; line-height:1.7;">
+            ⚠️ <strong>売上ゼロでも固定費は発生。</strong><br>
+            開業直後〜安定まで3〜6ヶ月分のキャッシュバッファーを確保することを強く推奨。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FINANCIALS ===================== -->
+<div class="visual-banner" style="height:200px;">
+  <div class="vb-bg" style="background:linear-gradient(135deg,#0a1400,#1a2800,#0a1400)"></div>
+  <div class="vb-accent" style="background:radial-gradient(ellipse at 50% 50%, rgba(50,180,80,0.15),transparent 60%)"></div>
+  <div class="vb-grid"></div>
+  <div class="vb-content">
+    <span class="vb-icon">📊</span>
+    <div class="vb-title" style="color:#60d080;">Financial Data</div>
+    <div class="vb-sub">財務実績 2024</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <span class="sec-eyebrow">Financials</span>
+    <h2 class="sec-heading">2024年実績：<span>利益率20%</span></h2>
+    <div class="gold-line"></div>
+
+    <div class="fin-grid">
+      <div class="fin-card">
+        <span class="fin-card-label">年間総売上</span>
+        <span class="fin-card-val">4,558<small style="font-size:0.45em">万円</small></span>
+        <div class="fin-card-sub">≈ 17,530,769 PHP</div>
+      </div>
+      <div class="fin-card highlight">
+        <span class="fin-card-label">年間純利益</span>
+        <span class="fin-card-val">913<small style="font-size:0.45em">万円</small></span>
+        <div class="fin-card-sub">≈ 3,511,538 PHP</div>
+      </div>
+      <div class="fin-card">
+        <span class="fin-card-label">利益率</span>
+        <span class="fin-card-val">20<small style="font-size:0.45em">%</small></span>
+        <div class="fin-card-sub">ナイト業界水準</div>
+      </div>
+    </div>
+
+    <!-- 月次チャート -->
+    <div class="monthly-chart">
+      <div class="chart-title">MONTHLY REVENUE TREND · 月次収益イメージ（相対値）</div>
+      <div class="chart-bars">
+        <div class="bar-wrap"><div class="bar good" style="height:80%"></div><span class="bar-month">1月</span></div>
+        <div class="bar-wrap"><div class="bar good" style="height:75%"></div><span class="bar-month">2月</span></div>
+        <div class="bar-wrap"><div class="bar mid" style="height:55%"></div><span class="bar-month">3月</span></div>
+        <div class="bar-wrap"><div class="bar mid" style="height:50%"></div><span class="bar-month">4月</span></div>
+        <div class="bar-wrap"><div class="bar low" style="height:30%"></div><span class="bar-month">5月</span></div>
+        <div class="bar-wrap"><div class="bar low" style="height:25%"></div><span class="bar-month">6月</span></div>
+        <div class="bar-wrap"><div class="bar low" style="height:20%"></div><span class="bar-month">7月</span></div>
+        <div class="bar-wrap"><div class="bar low" style="height:35%"></div><span class="bar-month">8月</span></div>
+        <div class="bar-wrap"><div class="bar mid" style="height:55%"></div><span class="bar-month">9月</span></div>
+        <div class="bar-wrap"><div class="bar mid" style="height:60%"></div><span class="bar-month">10月</span></div>
+        <div class="bar-wrap"><div class="bar good" style="height:85%"></div><span class="bar-month">11月</span></div>
+        <div class="bar-wrap"><div class="bar good" style="height:100%"></div><span class="bar-month">12月</span></div>
+      </div>
+      <div class="chart-legend">
+        <div class="cl-item"><div class="cl-dot" style="background:#c9a84c"></div>好調期（年末・年始）</div>
+        <div class="cl-item"><div class="cl-dot" style="background:#666050"></div>通常期</div>
+        <div class="cl-item"><div class="cl-dot" style="background:#553320"></div>低迷期（雨季）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RISKS ===================== -->
+<div class="section">
+  <div class="container">
+    <span class="sec-eyebrow">Risk Assessment</span>
+    <h2 class="sec-heading">直視すべき<span>4大リスク</span></h2>
+    <div class="gold-line"></div>
+    <p class="sec-lead">良い面だけでなく、リスクも正直に提示します。目を背けず対策を設計した上で参入判断を。</p>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-num-badge">01</div>
+        <div>
+          <div class="risk-body-title">競争過多 — レッドオーシャン</div>
+          <div class="risk-body-desc">マラテエリアには日系KTVが密集。差別化なき参入は価格競争に巻き込まれ疲弊するだけの結果になる。「普通の店」は生き残れない市場環境。</div>
+        </div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-num-badge">02</div>
+        <div>
+          <div class="risk-body-title">固定費の重圧</div>
+          <div class="risk-body-desc">家賃165,000PHP＋高い人件費は売上が落ちても変わらない。開業直後の資金ショートリスクが高く、十分なキャッシュバッファーが必須。</div>
+        </div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-num-badge">03</div>
+        <div>
+          <div class="risk-body-title">キャスト依存（手配は自力）</div>
+          <div class="risk-body-desc">今回のパッケージにキャスト手配は含まれない。優秀なキャストが確保できなければ売上は立たない。現地人脈・ネットワークが不可欠。</div>
+        </div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-num-badge">04</div>
+        <div>
+          <div class="risk-body-title">マネジメント難度</div>
+          <div class="risk-body-desc">現地スタッフ管理・許認可更新・トラブル対応など、ナイトビジネス特有の複雑な経営管理が求められる。現地事情への理解が成否を分ける。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== STRATEGY ===================== -->
+<div class="visual-banner" style="height:200px;">
+  <div class="vb-bg" style="background:linear-gradient(135deg,#050a1a,#0a1530,#050a1a)"></div>
+  <div class="vb-accent" style="background:radial-gradient(ellipse at 50% 50%, rgba(60,100,200,0.15),transparent 60%)"></div>
+  <div class="vb-grid"></div>
+  <div class="vb-content">
+    <span class="vb-icon">🎯</span>
+    <div class="vb-title" style="color:#6090ff;">Winning Strategy</div>
+    <div class="vb-sub">勝ち筋・差別化戦略</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <span class="sec-eyebrow">Strategy</span>
+    <h2 class="sec-heading">勝敗を分ける<span>4つの打ち手</span></h2>
+    <div class="gold-line"></div>
+    <p class="sec-lead">「誰に・何を・どう届けるか」を徹底設計し、全施策をその方向に統一することが生き残りの条件。</p>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="st-num">01</div>
+        <span class="st-icon">🎯</span>
+        <div class="st-title">ターゲットの明確化</div>
+        <div class="st-desc">富裕層・外国人ビジネスマン・リピーター富裕層に絞り込む。「誰でも歓迎」は捨て、選ばれる店を目指す。中途半端なポジションは最弱。</div>
+      </div>
+      <div class="strategy-card">
+        <div class="st-num">02</div>
+        <span class="st-icon">💎</span>
+        <div class="st-title">高単価設計</div>
+        <div class="st-desc">ボトル価格・テーブルチャージ・VIPルーム料金を高単価に設定し直す。安売り競争に参加しないことが大前提。価格で差別化。</div>
+      </div>
+      <div class="strategy-card">
+        <div class="st-num">03</div>
+        <span class="st-icon">📱</span>
+        <div class="st-title">SNS・ブランディング</div>
+        <div class="st-desc">「映える高級ラウンジ」としての徹底したブランド構築。Instagramなどでコンセプトの世界観を体現。視覚的な高級感が集客に直結する。</div>
+      </div>
+      <div class="strategy-card">
+        <div class="st-num">04</div>
+        <span class="st-icon">👑</span>
+        <div class="st-title">VIP囲い込み</div>
+        <div class="st-desc">紹介制度・メンバーシップ・専用ルームで高単価顧客をリピーターに変える。VIP導線の設計が安定収益の鍵。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FIT ===================== -->
+<div class="section">
+  <div class="container">
+    <span class="sec-eyebrow">Investor Profile</span>
+    <h2 class="sec-heading">向いている<span>投資家像</span></h2>
+    <div class="gold-line"></div>
+
+    <div class="fit-grid">
+      <div class="fit-card yes">
+        <div class="fit-title">✅ この案件に向いている人</div>
+        <ul class="fit-list">
+          <li><span>✓</span>フィリピン・ナイトビジネスの経験がある</li>
+          <li><span>✓</span>現地ネットワーク・人脈がある</li>
+          <li><span>✓</span>キャスト採用を自力で対応できる</li>
+          <li><span>✓</span>月次変動に耐えられる資本体力がある</li>
+          <li><span>✓</span>能動的に経営に関与できる</li>
+          <li><span>✓</span>長期視点（2〜3年以上）で投資できる</li>
+        </ul>
+      </div>
+      <div class="fit-card no">
+        <div class="fit-title">❌ 向いていない人</div>
+        <ul class="fit-list">
+          <li><span>✗</span>「放置しても稼げる」を期待している</li>
+          <li><span>✗</span>キャスト手配のアテがない</li>
+          <li><span>✗</span>現地事情・文化に不慣れ</li>
+          <li><span>✗</span>資金がギリギリで余裕がない</li>
+          <li><span>✗</span>短期（1年以内）での回収を期待</li>
+          <li><span>✗</span>リスクを直視したくない</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FINAL CTA ===================== -->
+<div class="final-cta">
+  <div class="cta-bg"></div>
+  <div class="cta-glow"></div>
+  <div class="cta-border"></div>
+  <div class="cta-content">
+    <div class="cta-quote">"戦略ある者だけが勝てる市場"</div>
+    <h2 class="cta-heading">Secret Garden<br>マニラが待つ、次のステージへ。</h2>
+    <div class="cta-divider"></div>
+    <p class="cta-text">
+      この案件は「簡単に儲かる投資」ではありません。<br>
+      しかし、正しい戦略と実行力があれば、マニラ最大のナイトエリアで確かなポジションを築ける機会です。<br>
+      <strong style="color:var(--text);">330㎡・即営業可能・利益率20%の実績</strong>は、本気で勝ちに来る投資家への招待状です。
+    </p>
+    <div class="cta-tags">
+      <span class="cta-tag">📍 マラテ最大級 330㎡</span>
+      <span class="cta-tag">🏛️ 許認可取得済み</span>
+      <span class="cta-tag">⚡ 即営業可能</span>
+      <span class="cta-tag">💰 5,000,000 PHP / 約1,300万円</span>
+      <span class="cta-tag">🔨 内装工事 1M PHP込み</span>
+    </div>
+    <div class="cta-divider" style="margin-top:30px;"></div>
+    <div class="footer-note">SECRET GARDEN · INVESTMENT PROPOSAL · CONFIDENTIAL · 2025 · MALATE, MANILA</div>
+  </div>
+</div>
+
+</body>
+</html>
